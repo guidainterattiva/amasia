@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amasia Suite — Guida Ospiti</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand:#F5EDD8; --sand-dark:#E8D9BB; --coral:#C96A4A; --coral-light:#E8896A;
+    --teal:#2A7B7B; --teal-light:#3DA0A0; --gold:#B8934A;
+    --night:#1A1A2E; --text:#2C2417; --text-muted:#7A6A55;
+  }
+  html{scroll-behavior:smooth}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--sand);color:var(--text);font-family:'Jost',sans-serif;font-weight:300;line-height:1.7;margin:0 auto;overflow-x:hidden}
+
+  /* GUIDE */
+  .guide-wrap{max-width:480px;margin:0 auto;position:relative}
+  @media(min-width:700px){.guide-wrap{max-width:560px}}
+  @media(min-width:1024px){body{background:#1A1A2E}.guide-wrap{max-width:480px;box-shadow:0 0 80px rgba(0,0,0,.5)}}
+
+  /* LANG TOGGLE */
+  .lang-bar{display:inline-flex;background:rgba(26,26,46,.55);backdrop-filter:blur(8px);border-radius:50px;padding:3px;gap:2px;border:1px solid rgba(255,255,255,.18);margin-bottom:16px}
+  .lang-btn{font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:.08em;padding:6px 16px;border-radius:50px;border:none;cursor:pointer;background:transparent;color:rgba(245,237,216,.5);transition:all .2s}
+  .lang-btn.active{background:var(--coral);color:white}
+
+  /* LANG DISPLAY */
+  body.lang-it .en{display:none}
+  body.lang-en .it{display:none}
+
+  /* HERO */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:60px 0 40px;overflow:hidden;background:var(--night)}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 80%,rgba(201,106,74,.35) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 20% 30%,rgba(42,123,123,.3) 0%,transparent 50%),linear-gradient(185deg,#0D1B2A 0%,#1A2A3A 40%,#0F1E1E 100%)}
+  .stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 10% 15%,rgba(255,255,255,.6) 0%,transparent 100%),radial-gradient(1px 1px at 30% 8%,rgba(255,255,255,.4) 0%,transparent 100%),radial-gradient(1px 1px at 55% 20%,rgba(255,255,255,.5) 0%,transparent 100%),radial-gradient(1px 1px at 75% 12%,rgba(255,255,255,.3) 0%,transparent 100%)}
+  .hero-content{position:relative;z-index:2;padding:0 28px;animation:fadeUp .9s ease both .3s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .hero-logo{width:148px;height:148px;object-fit:contain;margin-bottom:14px;display:block;margin-left:auto;margin-right:auto;border-radius:50%;background:rgba(255,255,255,.92);padding:10px;box-shadow:0 4px 24px rgba(0,0,0,.4)}
+  .hero-brand{font-size:10px;font-weight:500;letter-spacing:.35em;text-transform:uppercase;color:var(--coral-light);margin-bottom:6px}
+  .hero-title{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;line-height:1.05;color:#fff;margin-bottom:4px}
+  .hero-title em{font-style:italic;color:rgba(245,237,216,.85)}
+  .hero-room-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(184,147,74,.15);border:1px solid rgba(184,147,74,.3);border-radius:30px;padding:5px 14px;margin-bottom:12px}
+  .hero-room-number{font-size:10px;font-weight:500;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}
+  .hero-sub{font-size:11px;letter-spacing:.22em;color:rgba(245,237,216,.5);font-weight:400;margin-bottom:16px}
+  .hero-welcome{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 16px;font-size:13px;color:rgba(245,237,216,.8);line-height:1.55}
+
+  /* NAV */
+  .nav-strip{position:sticky;top:0;z-index:200;background:var(--night);padding:10px 16px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;box-shadow:0 4px 24px rgba(0,0,0,.3)}
+  .nav-strip::-webkit-scrollbar{display:none}
+  .nav-pill{flex-shrink:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:rgba(245,237,216,.65);font-family:'Jost',sans-serif;font-size:11px;font-weight:400;letter-spacing:.05em;padding:7px 14px;border-radius:50px;cursor:pointer;transition:all .2s;white-space:nowrap;text-decoration:none;display:inline-block}
+  .nav-pill:hover{background:rgba(201,106,74,.3);color:rgba(245,237,216,.95)}
+  .nav-pill.active{background:var(--coral)!important;border-color:var(--coral)!important;color:white!important}
+
+  /* SECTIONS */
+  .section{padding:40px 28px;border-bottom:1px solid rgba(44,36,23,.08);scroll-margin-top:54px}
+  .section-label{font-size:9px;font-weight:500;letter-spacing:.4em;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;line-height:1.15;color:var(--text);margin-bottom:20px}
+  .section-title em{font-style:italic;color:var(--teal)}
+
+  /* INFO CARDS */
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+  .info-card{background:white;border-radius:14px;padding:18px 16px;border:1px solid var(--sand-dark);position:relative;overflow:hidden}
+  .info-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--coral);border-radius:3px 0 0 3px}
+  .info-card.teal::before{background:var(--teal)}
+  .info-card.gold::before{background:var(--gold)}
+  .info-card.full{grid-column:1/-1}
+  .info-card-icon{font-size:22px;margin-bottom:8px;display:block}
+  .info-card-label{font-size:9px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px}
+  .info-card-value{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--text);line-height:1.3}
+
+  /* AMENITY */
+  .amenity-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+  .amenity-item{background:white;border-radius:12px;padding:12px 14px;border:1px solid var(--sand-dark);display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text)}
+  .amenity-icon{font-size:18px;flex-shrink:0}
+
+  /* RULE LIST */
+  .rule-list{display:flex;flex-direction:column;gap:10px}
+  .rule-item{display:flex;align-items:flex-start;gap:14px;background:white;border-radius:12px;padding:14px 16px;border:1px solid var(--sand-dark);font-size:14px;color:var(--text)}
+  .rule-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+
+  /* PLACE CARDS */
+  .place-list{display:flex;flex-direction:column;gap:12px}
+  .place-card{background:white;border-radius:16px;padding:20px 18px;display:flex;align-items:flex-start;gap:16px;border:1px solid var(--sand-dark)}
+  .place-emoji{font-size:28px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--sand);border-radius:12px;flex-shrink:0}
+  .place-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--text);margin-bottom:3px}
+  .place-desc{font-size:13px;color:var(--text-muted);line-height:1.55}
+  .place-tag{display:inline-block;margin-top:7px;font-size:10px;font-weight:500;letter-spacing:.1em;padding:3px 10px;border-radius:20px;background:var(--sand);color:var(--coral);border:1px solid var(--sand-dark)}
+  .place-tag.teal{color:var(--teal)}
+  .place-tag.gold{color:var(--gold)}
+
+  /* CTA */
+  .cta-btn{display:flex;align-items:center;gap:12px;background:var(--coral);color:white;text-decoration:none;border-radius:14px;padding:16px 20px;margin-top:14px;font-size:14px;font-weight:400}
+  .cta-btn.teal{background:var(--teal)}
+  .cta-btn.night{background:var(--night)}
+  .cta-btn.gold{background:var(--gold)}
+  .cta-btn .btn-icon{font-size:20px;flex-shrink:0}
+  .cta-btn .btn-text{flex:1}
+  .cta-btn .btn-label{font-size:10px;opacity:.75;letter-spacing:.1em;display:block}
+  .cta-btn .btn-value{font-size:14px;font-weight:500}
+
+  /* RESTO CARDS */
+  .resto-card{background:white;border-radius:16px;padding:20px 18px;border:1px solid var(--sand-dark);margin-bottom:10px}
+  .resto-header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .resto-emoji{font-size:26px}
+  .resto-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--text)}
+  .resto-cuisine{font-size:11px;color:var(--gold);font-weight:500;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+  .resto-desc{font-size:13px;color:var(--text-muted);line-height:1.55}
+  .resto-badge{display:inline-block;font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:var(--sand);color:var(--teal);border:1px solid var(--sand-dark);margin-bottom:8px}
+
+  /* WIFI */
+  .wifi-block{background:linear-gradient(135deg,var(--teal) 0%,#1E5555 100%);border-radius:16px;padding:22px 20px;color:white;margin-top:14px}
+  .wifi-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .wifi-row:last-child{margin-bottom:0}
+  .wifi-label{font-size:10px;letter-spacing:.25em;text-transform:uppercase;opacity:.7}
+  .wifi-value{font-family:'Cormorant Garamond',serif;font-size:20px}
+
+  /* NOTE BOX */
+  .note-box{background:rgba(42,123,123,.08);border:1px solid rgba(42,123,123,.2);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--text-muted);line-height:1.55;margin-bottom:16px}
+
+  /* FOOTER */
+  .footer{background:var(--night);padding:40px 28px;text-align:center;color:rgba(245,237,216,.5);font-size:13px;line-height:1.8}
+  .footer-logo{width:70px;height:70px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.06);padding:6px;margin:0 auto 14px;display:block}
+  .footer-name{font-family:'Cormorant Garamond',serif;font-size:22px;color:white;margin-bottom:4px}
+  .footer-divider{width:40px;height:1px;background:rgba(255,255,255,.15);margin:16px auto}
+  .footer a{color:var(--coral-light);text-decoration:none}
+
+  /* PROSE */
+  .prose{font-size:14px;color:var(--text-muted);line-height:1.7}
+
+  /* REVIEW BOX */
+  .review-box{background:linear-gradient(135deg,#1A1A2E 0%,#2A2A4E 100%);border-radius:16px;padding:22px 20px;margin-top:14px}
+  .review-box-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:white;font-weight:400;margin-bottom:8px}
+  .review-box-sub{font-size:13px;color:rgba(245,237,216,.65);margin-bottom:16px}
+
+  /* MAP */
+  .map-section{margin-top:20px}
+  .map-container{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--sand-dark);margin-bottom:12px;cursor:zoom-in}
+  .map-img{width:100%;display:block;transition:transform .3s}
+  .map-badge{position:absolute;background:var(--coral);color:white;font-size:11px;font-weight:500;padding:6px 12px;border-radius:50px;bottom:14px;left:14px;letter-spacing:.05em;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+
+  /* MAP OVERLAY */
+  .map-overlay{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);flex-direction:column;align-items:center;justify-content:center;padding:16px}
+  .map-overlay.open{display:flex}
+  .map-overlay-inner{position:relative;max-width:100%;max-height:88vh;overflow:auto;border-radius:12px;-webkit-overflow-scrolling:touch}
+  .map-overlay-img{display:block;width:100%;max-width:960px;border-radius:12px;transform-origin:center;transition:transform .2s}
+  .map-close{position:fixed;top:16px;right:16px;background:var(--coral);color:white;border:none;border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10000;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+  .map-zoom-btns{display:flex;gap:10px;margin-top:14px}
+  .map-zoom-btn{background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.3);border-radius:50%;width:46px;height:46px;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .map-point-label{background:var(--coral);color:white;font-size:12px;font-weight:500;padding:8px 18px;border-radius:50px;text-align:center;margin-top:12px;letter-spacing:.05em}
+</style>
+</head>
+<body class="lang-it">
+
+<div class="guide-wrap">
+
+  <!-- HERO -->
+  <div class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="stars"></div>
+    <div class="hero-content">
+      <img src="https://ik.imagekit.io/2gkrpnbbol/IMG-20260329-WA0002.jpg" alt="Amasia Suite" class="hero-logo">
+      
+      <div style="display:inline-flex;align-items:center;justify-content:center;width:100%;margin-bottom:10px">
+        <div class="lang-bar">
+          <button class="lang-btn active" id="btn-it" onclick="setLang('it')">IT</button>
+          <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+      
+      <div class="hero-brand">Amasia Suite · Coral Bay</div>
+      <div class="hero-title">Suite <em>Amasia</em></div>
+      
+      <div class="hero-room-badge">
+        <span class="hero-room-number">Camera 60027</span>
+      </div>
+      
+      <div class="hero-sub">Domina Coral Bay · Sharm el-Sheikh</div>
+      <div class="hero-welcome">
+        <span class="it">AMASIA SUITE è un'oasi di tranquillità affacciata sul mare, progettata per offrire un'esperienza unica e rilassante.</span>
+        <span class="en">AMASIA SUITE is an oasis of tranquillity overlooking the sea, designed to offer a unique and relaxing experience.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav-strip" id="main-nav">
+    <a class="nav-pill active" data-section="resort" href="#resort"><span class="it">Resort</span><span class="en">Resort</span></a>
+    <a class="nav-pill" data-section="checkin" href="#checkin"><span class="it">Check-in</span><span class="en">Check-in</span></a>
+    <a class="nav-pill" data-section="dotazioni" href="#dotazioni"><span class="it">Dotazioni</span><span class="en">Amenities</span></a>
+    <a class="nav-pill" data-section="regole" href="#regole"><span class="it">Regole</span><span class="en">Rules</span></a>
+    <a class="nav-pill" data-section="transfer" href="#transfer"><span class="it">Transfer</span><span class="en">Transfer</span></a>
+    <a class="nav-pill" data-section="ristoranti" href="#ristoranti"><span class="it">Ristoranti</span><span class="en">Restaurants</span></a>
+    <a class="nav-pill" data-section="attrazioni" href="#attrazioni"><span class="it">Luoghi</span><span class="en">Places</span></a>
+    <a class="nav-pill" data-section="escursioni" href="#escursioni"><span class="it">Escursioni</span><span class="en">Excursions</span></a>
+    <a class="nav-pill" data-section="info" href="#info"><span class="it">Info</span><span class="en">Info</span></a>
+    <a class="nav-pill" data-section="contatti" href="#contatti"><span class="it">Contatti</span><span class="en">Contacts</span></a>
+  </nav>
+
+  <!-- RESORT -->
+  <div class="section" id="resort">
+    <div class="section-label it">Il Vostro Resort</div>
+    <div class="section-label en">Your Resort</div>
+    <div class="section-title it">Domina <em>Coral Bay</em></div>
+    <div class="section-title en">Domina <em>Coral Bay</em></div>
+    <p class="prose it" style="margin-bottom:16px">Il Domina Coral Bay è uno dei resort più grandi e completi di Sharm el-Sheikh, direttamente sul Mar Rosso con spiaggia privata, piscine e tutti i servizi.</p>
+    <p class="prose en" style="margin-bottom:16px">Domina Coral Bay is one of Sharm el-Sheikh's largest and most complete resorts, right on the Red Sea with private beach, pools and all amenities.</p>
+    <div style="text-align:center;margin:20px 0">
+      <a href="https://www.google.com/maps/search/Domina+Coral+Bay+Sharm+el+Sheikh" target="_blank" class="cta-btn teal" style="display:inline-flex;justify-content:center">
+        <span class="btn-icon">🗺️</span>
+        <span class="btn-text">
+          <span class="btn-label it">Apri in Google Maps</span>
+          <span class="btn-label en">Open in Google Maps</span>
+          <span class="btn-value">Domina Coral Bay</span>
+        </span>
+      </a>
+    </div>
+    <div class="rule-list">
+      <div class="rule-item"><span class="rule-icon">🏖️</span><div><strong class="it">Spiagge &amp; Piscine</strong><strong class="en">Beaches &amp; Pools</strong><br><span style="font-size:13px;color:var(--text-muted)" class="it">Accesso libero a tutte le piscine e alle spiagge del resort, ad eccezione della piscina Prestige, Elisir e delle aree riservate al Country Club e D Club</span><span style="font-size:13px;color:var(--text-muted)" class="en">Free access to all pools and beaches in the resort, except the Prestige and Elisir pools and areas reserved for the Country Club and D Club</span></div></div>
+      <div class="rule-item"><span class="rule-icon">🏨</span><div><strong class="it">Reception Principale</strong><strong class="en">Main Reception</strong><br><span style="font-size:13px;color:var(--text-muted)" class="it">Disponibile 24h — Main Gate del resort</span><span style="font-size:13px;color:var(--text-muted)" class="en">Available 24h — Main Gate of the resort</span></div></div>
+      <div class="rule-item"><span class="rule-icon">💊</span><div><strong class="it">Farmacia &amp; Supermercato</strong><strong class="en">Pharmacy &amp; Supermarket</strong><br><span style="font-size:13px;color:var(--text-muted)" class="it">All'interno del Domina Coral Bay</span><span style="font-size:13px;color:var(--text-muted)" class="en">Inside the Domina Coral Bay</span></div></div>
+      <div class="rule-item"><span class="rule-icon">💰</span><div><strong class="it">Bancomat (ATM)</strong><strong class="en">ATM</strong><br><span style="font-size:13px;color:var(--text-muted)" class="it">All'interno della reception principale del Domina</span><span style="font-size:13px;color:var(--text-muted)" class="en">Inside the main Domina reception</span></div></div>
+    </div>
+    
+    <!-- MAP -->
+    <div class="map-section">
+      <div class="section-label it" style="margin-bottom:8px">Mappa del Resort</div>
+      <div class="section-label en" style="margin-bottom:8px">Resort Map</div>
+      <div class="map-container" onclick="openMap()">
+        <img class="map-img" src="https://ik.imagekit.io/2gkrpnbbol/IMG-20260323-WA0065.jpg?updatedAt=1774861352512" alt="Mappa Domina Coral Bay">
+        <div class="map-badge it">📍 Domina Coral Bay — tocca per ingrandire</div>
+        <div class="map-badge en">📍 Domina Coral Bay — tap to zoom</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAP OVERLAY -->
+  <div class="map-overlay" id="mapOverlay" onclick="if(event.target===this)closeMap()">
+    <button class="map-close" onclick="closeMap()">✕</button>
+    <div class="map-overlay-inner">
+      <img class="map-overlay-img" id="mapZoomImg" src="https://ik.imagekit.io/2gkrpnbbol/IMG-20260323-WA0065.jpg?updatedAt=1774861352512" alt="Mappa Domina Coral Bay">
+    </div>
+    <div class="map-zoom-btns">
+      <button class="map-zoom-btn" onclick="zoomMap(0.8)">−</button>
+      <button class="map-zoom-btn" onclick="zoomMap(1.3)">+</button>
+    </div>
+    <div class="map-point-label it">📍 Domina Coral Bay · Sharm el-Sheikh</div>
+    <div class="map-point-label en">📍 Domina Coral Bay · Sharm el-Sheikh</div>
+  </div>
+
+  <!-- CHECK-IN -->
+  <div class="section" id="checkin">
+    <div class="section-label it">Arrivo &amp; Partenza</div>
+    <div class="section-label en">Arrival &amp; Departure</div>
+    <div class="section-title it">Check-in &amp;<br><em>Check-out</em></div>
+    <div class="section-title en">Check-in &amp;<br><em>Check-out</em></div>
+    <div class="info-grid">
+      <div class="info-card"><span class="info-card-icon">🕐</span><div class="info-card-label it">Check-in</div><div class="info-card-label en">Check-in</div><div class="info-card-value it">Dalle<br><strong>15:00</strong></div><div class="info-card-value en">From<br><strong>3:00 PM</strong></div></div>
+      <div class="info-card teal"><span class="info-card-icon">🕚</span><div class="info-card-label it">Check-out</div><div class="info-card-label en">Check-out</div><div class="info-card-value it">Entro le<br><strong>11:00</strong></div><div class="info-card-value en">By<br><strong>11:00 AM</strong></div></div>
+      <div class="info-card full gold"><span class="info-card-icon">🔑</span><div class="info-card-label it">Dove effettuare il check-in</div><div class="info-card-label en">Where to check in</div><div class="info-card-value it">Reception principale — Keys Service</div><div class="info-card-value en">Main reception — Keys Service</div></div>
+    </div>
+    <div class="rule-list">
+      <div class="rule-item"><span class="rule-icon">🔑</span><div><strong class="it">Ritiro chiavi</strong><strong class="en">Key collection</strong><br><span style="font-size:13px;color:var(--text-muted)" class="it">Recarsi alla reception principale Keys Service — portare documento d'identità</span><span style="font-size:13px;color:var(--text-muted)" class="en">Go to the main reception Keys Service — bring valid ID</span></div></div>
+      <div class="rule-item"><span class="rule-icon">🚗</span><div><strong class="it">Parcheggio</strong><strong class="en">Parking</strong><br><span style="font-size:13px;color:var(--text-muted)" class="it">Disponibile all'interno del resort</span><span style="font-size:13px;color:var(--text-muted)" class="en">Available inside the resort</span></div></div>
+      <div class="rule-item"><span class="rule-icon">🛂</span><div><strong class="it">Ingresso resort</strong><strong class="en">Resort entrance</strong><br><span style="font-size:13px;color:var(--text-muted)" class="it">Al cancello principale è richiesto il controllo prenotazione e documenti</span><span style="font-size:13px;color:var(--text-muted)" class="en">At the main gate, booking confirmation and ID are required</span></div></div>
+    </div>
+  </div>
+
+  <!-- DOTAZIONI -->
+  <div class="section" id="dotazioni">
+    <div class="section-label it">Nella Tua Suite</div>
+    <div class="section-label en">In Your Suite</div>
+    <div class="section-title it">Dotazioni &amp;<br><em>Servizi</em></div>
+    <div class="section-title en">Amenities &amp;<br><em>Services</em></div>
+    <p style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:12px;letter-spacing:.05em" class="it">IN SUITE</p>
+    <p style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:12px;letter-spacing:.05em" class="en">IN SUITE</p>
+    <div class="amenity-grid">
+      <div class="amenity-item"><span class="amenity-icon">❄️</span><span class="it">Aria condizionata</span><span class="en">Air conditioning</span></div>
+      <div class="amenity-item"><span class="amenity-icon">📶</span><span>Wi-Fi</span></div>
+      <div class="amenity-item"><span class="amenity-icon">📺</span><span class="it">TV satellitare</span><span class="en">Satellite TV</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🌅</span><span class="it">Terrazza</span><span class="en">Terrace</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🌊</span><span class="it">Vista mare</span><span class="en">Sea view</span></div>
+      <div class="amenity-item"><span class="amenity-icon">💼</span><span class="it">Cassaforte</span><span class="en">Safe</span></div>
+      <div class="amenity-item"><span class="amenity-icon">☕</span><span class="it">Caffettiera</span><span class="en">Coffee maker</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🧴</span><span class="it">Set cortesia</span><span class="en">Toiletries</span></div>
+      <div class="amenity-item"><span class="amenity-icon">💨</span><span class="it">Asciugacapelli</span><span class="en">Hair dryer</span></div>
+    </div>
+    <p style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:12px;letter-spacing:.05em" class="it">NEL RESORT</p>
+    <p style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:12px;letter-spacing:.05em" class="en">IN RESORT</p>
+    <div class="amenity-grid" style="margin-bottom:16px">
+      <div class="amenity-item"><span class="amenity-icon">🏖️</span><span class="it">Spiagge nelle zone dedicate</span><span class="en">Beaches in dedicated areas</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🏊</span><span class="it">Piscine nelle zone dedicate</span><span class="en">Pools in dedicated areas</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🎭</span><span class="it">Animazione</span><span class="en">Entertainment</span></div>
+      <div class="amenity-item"><span class="amenity-icon">👶</span><span class="it">Mini club</span><span class="en">Mini club</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🏐</span><span class="it">Beach volley</span><span class="en">Beach volleyball</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🏓</span><span class="it">Campi da padel</span><span class="en">Padel courts</span></div>
+    </div>
+    <div class="note-box it">💡 Ristoranti, Bar e Diving center sono servizi a pagamento. Per i prezzi aggiornati chiedi alla reception.</div>
+    <div class="note-box en">💡 Restaurant, Bar and Diving centre are paid services. Ask at reception for current prices.</div>
+  </div>
+
+  <!-- REGOLE -->
+  <div class="section" id="regole">
+    <div class="section-label it">Importante</div>
+    <div class="section-label en">Important</div>
+    <div class="section-title it">Regole della<br><em>Suite</em></div>
+    <div class="section-title en">Suite<br><em>Rules</em></div>
+    <div class="rule-list">
+      <div class="rule-item"><span class="rule-icon">🚭</span><div><strong class="it">Vietato fumare</strong><strong class="en">No smoking</strong><br><span style="font-size:13px;color:var(--text-muted)" class="it">Vietato fumare in tutta la suite</span><span style="font-size:13px;color:var(--text-muted)" class="en">Smoking is not allowed anywhere in the suite</span></div></div>
+      <div class="rule-item"><span class="rule-icon">🔇</span><div><strong class="it">Silenzio dalle 23:00</strong><strong class="en">Quiet after 11 PM</strong><br><span style="font-size:13px;color:var(--text-muted)" class="it">Si prega di rispettare il silenzio dopo le 23:00</span><span style="font-size:13px;color:var(--text-muted)" class="en">Please keep quiet after 11:00 PM</span></div></div>
+      <div class="rule-item"><span class="rule-icon">🎉</span><div><strong class="it">Vietate feste o eventi</strong><strong class="en">No parties or events</strong></div></div>
+      <div class="rule-item"><span class="rule-icon">🚫</span><div><strong class="it">Ospiti esterni non registrati</strong><strong class="en">No unregistered external guests</strong></div></div>
+      <div class="rule-item"><span class="rule-icon">🧹</span><div><strong class="it">Pulizia giornaliera</strong><strong class="en">Daily housekeeping</strong><br><span style="font-size:13px;color:var(--text-muted)" class="it">Le pulizie extra sono a pagamento, contattaci per richiederle.</span><span style="font-size:13px;color:var(--text-muted)" class="en">Extra cleaning is available at an additional cost, contact us to request it.</span></div></div>
+      <div class="rule-item"><span class="rule-icon">❄️</span><div><strong class="it">Risparmio energetico</strong><strong class="en">Energy saving</strong><br><span style="font-size:13px;color:var(--text-muted)" class="it">Spegnere aria condizionata e luci quando si esce dalla suite</span><span style="font-size:13px;color:var(--text-muted)" class="en">Turn off A/C and lights when leaving the suite</span></div></div>
+      <div class="rule-item"><span class="rule-icon">🐱</span><div><strong class="it">I gatti del Domina</strong><strong class="en">The Domina cats</strong><br><span style="font-size:13px;color:var(--text-muted)" class="it">I gatti fanno parte della famiglia del Domina — rispettiamoli 🐾</span><span style="font-size:13px;color:var(--text-muted)" class="en">The cats are part of the Domina family — please be kind to them 🐾</span></div></div>
+    </div>
+  </div>
+
+  <!-- TRANSFER -->
+  <div class="section" id="transfer">
+    <div class="section-label it">Come Spostarsi</div>
+    <div class="section-label en">Getting Around</div>
+    <div class="section-title it">Transfer &amp;<br><em>Taxi</em></div>
+    <div class="section-title en">Transfer &amp;<br><em>Taxi</em></div>
+    <p class="prose it" style="margin-bottom:16px">Dall'aeroporto al Domina Coral Bay circa <strong>8 km</strong> (~15 min). Abbiamo un autista di fiducia disponibile su prenotazione.</p>
+    <p class="prose en" style="margin-bottom:16px">From the airport to Domina Coral Bay about <strong>8 km</strong> (~15 min). We have a trusted driver available on request.</p>
+    <div class="note-box it">💡 Quando contatti Said, comunicagli che sei cliente di <strong>Amasia Suite</strong> per avere il servizio dedicato.</div>
+    <div class="note-box en">💡 When contacting Said, mention you are a guest of <strong>Amasia Suite</strong> for dedicated service.</div>
+    <div class="rule-list" style="margin-bottom:16px">
+      <div class="rule-item"><span class="rule-icon">✈️</span><div><strong class="it">Aeroporto → Resort</strong><strong class="en">Airport → Resort</strong><br><span style="font-size:13px;color:var(--text-muted)">~15 min · <strong>~15 €</strong> <span class="it">(singola tratta)</span><span class="en">(one way)</span></span></div></div>
+      <div class="rule-item"><span class="rule-icon">🌊</span><div><strong class="it">Resort → Naama Bay</strong><strong class="en">Resort → Naama Bay</strong><br><span style="font-size:13px;color:var(--text-muted)"><strong>~15 €</strong> <span class="it">A/R</span><span class="en">round trip</span></span></div></div>
+      <div class="rule-item"><span class="rule-icon">🕌</span><div><strong class="it">Resort → Sharm Vecchia</strong><strong class="en">Resort → Old Sharm</strong><br><span style="font-size:13px;color:var(--text-muted)"><strong>~15 €</strong> <span class="it">A/R</span><span class="en">round trip</span></span></div></div>
+      <div class="rule-item"><span class="rule-icon">🎠</span><div><strong class="it">Resort → Soho Square</strong><strong class="en">Resort → Soho Square</strong><br><span style="font-size:13px;color:var(--text-muted)"><strong>~15 €</strong> <span class="it">A/R</span><span class="en">round trip</span></span></div></div>
+      <div class="rule-item"><span class="rule-icon">☕</span><div><strong class="it">Resort → Farsha Café</strong><strong class="en">Resort → Farsha Café</strong><br><span style="font-size:13px;color:var(--text-muted)"><strong>~20 €</strong> <span class="it">A/R</span><span class="en">round trip</span></span></div></div>
+    </div>
+    <a href="https://wa.me/201004382318" class="cta-btn" target="_blank">
+      <span class="btn-icon">💬</span>
+      <span class="btn-text">
+        <span class="btn-label it">Taxi di fiducia — Said</span>
+        <span class="btn-label en">Trusted taxi — Said</span>
+        <span class="btn-value">+20 100 4382318</span>
+      </span>
+    </a>
+  </div>
+
+  <!-- RISTORANTI -->
+  <div class="section" id="ristoranti">
+    <div class="section-label it">Dove Mangiare</div>
+    <div class="section-label en">Where to Eat</div>
+    <div class="section-title it">I Nostri<br><em>Consigli</em></div>
+    <div class="section-title en">Our<br><em>Picks</em></div>
+    
+    <div class="resto-card">
+      <div class="resto-badge it">Nel Resort</div>
+      <div class="resto-badge en">In the Resort</div>
+      <div class="resto-header"><span class="resto-emoji">🍹</span><div class="resto-name">Cava Restaurant/Bar</div></div>
+      <div class="resto-cuisine it">Internazionale · Domina Coral Bay</div>
+      <div class="resto-cuisine en">International · Domina Coral Bay</div>
+      <div class="resto-desc it">All'interno del Domina Coral Bay. Cucina raffinata con piatti mediterranei e specialità internazionali. Atmosfera elegante, ideale per cene romantiche e serate speciali.</div>
+      <div class="resto-desc en">Inside Domina Coral Bay. Refined cuisine with Mediterranean dishes and international specialties. Elegant atmosphere, perfect for romantic dinners and special evenings.</div>
+    </div>
+    
+    <div class="resto-card">
+      <div class="resto-badge it">Ristorante</div>
+      <div class="resto-badge en">Restaurant</div>
+      <div class="resto-header"><span class="resto-emoji">🍛</span><div class="resto-name">Arafa</div></div>
+      <div class="resto-cuisine it">Egiziana · Hadaba</div>
+      <div class="resto-cuisine en">Egyptian · Hadaba</div>
+      <div class="resto-desc it">Ristorante tipico di Sharm el-Sheikh, famoso per cucina egiziana autentica e porzioni abbondanti. Atmosfera semplice e locale, ideale per mangiare bene spendendo poco.</div>
+      <div class="resto-desc en">A typical Sharm el-Sheikh restaurant, famous for authentic Egyptian cuisine and generous portions. Simple local atmosphere, ideal for a great meal at a fair price.</div>
+    </div>
+    
+    <div class="resto-card">
+      <div class="resto-header"><span class="resto-emoji">🍝</span><div class="resto-name">Impásto</div></div>
+      <div class="resto-cuisine it">Italiana · Delta Sharm</div>
+      <div class="resto-cuisine en">Italian · Delta Sharm</div>
+      <div class="resto-desc it">Locale elegante dove gustare pasta fresca fatta in casa, come quella della nonna. Materie prime di qualità e prezzi onesti per un'esperienza autentica.</div>
+      <div class="resto-desc en">An elegant venue to enjoy freshly made homemade pasta, just like grandma's. Quality ingredients and honest prices for an authentic experience.</div>
+    </div>
+    
+    <div class="resto-card">
+      <div class="resto-header"><span class="resto-emoji">🍕</span><div class="resto-name">Da Mauro "Solo Pasta &amp; Pizza"</div></div>
+      <div class="resto-cuisine it">Italiana · Old Sharm</div>
+      <div class="resto-cuisine en">Italian · Old Sharm</div>
+      <div class="resto-desc it">Ristorante italiano molto apprezzato per pasta fresca e pizza in stile italiano. Ambiente semplice e accogliente, ideale per chi cerca sapori italiani autentici in vacanza.</div>
+      <div class="resto-desc en">Highly regarded Italian restaurant for fresh pasta and Italian-style pizza. Simple and welcoming atmosphere, perfect for those seeking authentic Italian flavours on holiday.</div>
+    </div>
+    
+    <div class="resto-card">
+      <div class="resto-header"><span class="resto-emoji">🐟</span><div class="resto-name">Mahony Restaurant</div></div>
+      <div class="resto-cuisine it">Pesce &amp; Carne · Naama Bay</div>
+      <div class="resto-cuisine en">Fish &amp; Meat · Naama Bay</div>
+      <div class="resto-desc it">Tra i ristoranti più apprezzati di Naama Bay, noto per pesce fresco e atmosfera accogliente. Perfetto per cene in coppia o in famiglia con piatti di mare, grigliate e specialità locali.</div>
+      <div class="resto-desc en">One of Naama Bay's most appreciated restaurants, known for fresh fish and a welcoming atmosphere. Perfect for couples or family dinners with seafood, grills and local specialties.</div>
+    </div>
+    
+    <div class="resto-card">
+      <div class="resto-header"><span class="resto-emoji">🍷</span><div class="resto-name">Il Vizietto</div></div>
+      <div class="resto-cuisine it">Italiana · Old Sharm</div>
+      <div class="resto-cuisine en">Italian · Old Sharm</div>
+      <div class="resto-desc it">Ristorante italiano molto apprezzato, noto per pizza cotta nel forno a legna, pasta e piatti di carne e pesce. Atmosfera accogliente e servizio cordiale.</div>
+      <div class="resto-desc en">Highly appreciated Italian restaurant, known for wood-fired pizza, pasta and meat and fish dishes. Welcoming atmosphere and friendly service.</div>
+    </div>
+  </div>
+
+  <!-- ATTRAZIONI -->
+  <div class="section" id="attrazioni">
+    <div class="section-label it">Esplora Sharm</div>
+    <div class="section-label en">Explore Sharm</div>
+    <div class="section-title it">Luoghi da<br><em>Visitare</em></div>
+    <div class="section-title en">Places to<br><em>Visit</em></div>
+    <div class="place-list">
+      <div class="place-card"><div class="place-emoji">☕</div><div><div class="place-name">Farsha Café</div><div class="place-desc it">Iconico locale bohémien incastonato tra le rocce con vista mozzafiato sul Mar Rosso. Shisha, cocktail e musica al tramonto. Un must assoluto.</div><div class="place-desc en">Iconic bohemian café nestled in the rocks with breathtaking Red Sea views. Shisha, cocktails and sunset music. An absolute must.</div><span class="place-tag">🌅 <span class="it">Vista mare</span><span class="en">Sea view</span></span></div></div>
+      <div class="place-card"><div class="place-emoji">🌊</div><div><div class="place-name">Naama Bay</div><div class="place-desc it">La promenade più famosa di Sharm: ristoranti sul mare, negozi e vita notturna. Vivace di giorno e di notte.</div><div class="place-desc en">Sharm's most famous promenade: seafront restaurants, shops and nightlife. Lively day and night.</div><span class="place-tag gold">🎆 <span class="it">Vita notturna</span><span class="en">Nightlife</span></span></div></div>
+      <div class="place-card"><div class="place-emoji">🕌</div><div><div class="place-name it">Sharm Vecchia (Old Market)</div><div class="place-name en">Old Sharm Market</div><div class="place-desc it">Bazar, souk, spezie e artigianato locale. A circa 10-15 min dal resort. Ottimo per souvenir e shopping autentico.</div><div class="place-desc en">Bazaars, souks, spices and local crafts. About 10-15 min from the resort. Great for souvenirs and authentic shopping.</div><span class="place-tag teal">🛍️ Shopping</span></div></div>
+      <div class="place-card"><div class="place-emoji">🎠</div><div><div class="place-name">Soho Square</div><div class="place-desc it">Centro commerciale, intrattenimento e ristoranti in un'unica destinazione. Perfetto la sera.</div><div class="place-desc en">Shopping, entertainment and restaurants all in one destination. Perfect for an evening out.</div><span class="place-tag gold">🌙 <span class="it">Serale</span><span class="en">Evening</span></span></div></div>
+      <div class="place-card"><div class="place-emoji">🐠</div><div><div class="place-name">Ras Mohammed</div><div class="place-desc it">Parco nazionale marino a 30 km: barriera corallina spettacolare, tartarughe e pesci tropicali. Non perdere!</div><div class="place-desc en">Marine national park 30 km away: spectacular coral reef, turtles and tropical fish. Don't miss it!</div><span class="place-tag teal">🤿 Snorkeling</span></div></div>
+      <div class="place-card"><div class="place-emoji">⛵</div><div><div class="place-name">Tiran Island</div><div class="place-desc it">Isola con barriera corallina incontaminata, raggiungibile in barca. Paradiso per snorkeling e immersioni.</div><div class="place-desc en">Island with pristine coral reef, reachable by boat. Paradise for snorkeling and diving.</div><span class="place-tag teal">🐡 <span class="it">Barca</span><span class="en">Boat trip</span></span></div></div>
+      <div class="place-card"><div class="place-emoji">🌄</div><div><div class="place-name">Monte Sinai</div><div class="place-desc it">Salita notturna per ammirare l'alba dal punto biblico più famoso d'Egitto. Partenza ore 23:00. Emozionante!</div><div class="place-desc en">Night hike to watch sunrise from Egypt's most famous biblical peak. Depart 11 PM. Unforgettable!</div><span class="place-tag">🌅 <span class="it">Spirituale</span><span class="en">Spiritual</span></span></div></div>
+      <div class="place-card"><div class="place-emoji">⛪</div><div><div class="place-name it">Monastero di Santa Caterina</div><div class="place-name en">St Catherine's Monastery</div><div class="place-desc it">Uno dei monasteri più antichi del mondo ai piedi del Monte Sinai. Patrimonio UNESCO.</div><div class="place-desc en">One of the world's oldest monasteries at the foot of Mount Sinai. UNESCO World Heritage Site.</div><span class="place-tag">📜 <span class="it">Storico</span><span class="en">Historical</span></span></div></div>
+      <div class="place-card"><div class="place-emoji">🌊</div><div><div class="place-name">Blue Hole (Dahab)</div><div class="place-desc it">Famosa buca azzurra a Dahab, meta di diving internazionale. A circa 1h dal resort.</div><div class="place-desc en">Famous blue hole in Dahab, an international diving destination. About 1 hour from the resort.</div><span class="place-tag teal">🤿 Diving</span></div></div>
+      <div class="place-card"><div class="place-emoji">🎢</div><div><div class="place-name it">Acqua Park &amp; Golf Club</div><div class="place-name en">Water Park &amp; Golf Club</div><div class="place-desc it">A Sharm el-Sheikh trovi anche un acqua park divertentissimo e un ottimo campo da golf.</div><div class="place-desc en">Sharm el-Sheikh also offers a great water park and a well-kept golf course.</div><span class="place-tag gold">🏌️ <span class="it">Sport</span><span class="en">Sports</span></span></div></div>
+    </div>
+  </div>
+
+  <!-- ESCURSIONI -->
+  <div class="section" id="escursioni">
+    <div class="section-label it">Avventura</div>
+    <div class="section-label en">Adventure</div>
+    <div class="section-title it">Escursioni con<br><em>Daniel Travel</em></div>
+    <div class="section-title en">Excursions with<br><em>Daniel Travel</em></div>
+    <div class="note-box it">🧭 Contatta Amir per tutte le tue avventure a Sharm e comunicagli che sei ospite di Amasia Suite!</div>
+    <div class="note-box en">🧭 Contact Amir for all your Sharm adventures and let him know you are a guest of Amasia Suite!</div>
+    <div class="place-list" style="margin-bottom:20px">
+      <div class="place-card"><div class="place-emoji">🤿</div><div><div class="place-name">Snorkeling &amp; Diving</div><div class="place-desc it">Immersioni guidate nella barriera corallina del Mar Rosso. Per tutti i livelli, dai principianti agli esperti.</div><div class="place-desc en">Guided dives in the Red Sea reef. For all levels, from beginners to experts.</div><span class="place-tag teal">🐡 <span class="it">Mare</span><span class="en">Sea</span></span></div></div>
+      <div class="place-card"><div class="place-emoji">🏜️</div><div><div class="place-name it">Escursione a Santa Caterina e Dahab</div><div class="place-name en">St Catherine &amp; Dahab Excursion</div><div class="place-desc it">Questa escursione include visita al Pozzo di Mosè, al Roveto Ardente e alla Basilica della Trasfigurazione. Include pranzo e sosta a Dahab al ritorno.</div><div class="place-desc en">This excursion includes the Well of Moses, the Burning Bush and the Basilica of Transfiguration. Lunch included with a stop in Dahab on the way back.</div><span class="place-tag gold">🌄 <span class="it">Deserto</span><span class="en">Desert</span></span></div></div>
+      <div class="place-card"><div class="place-emoji">⛵</div><div><div class="place-name it">Gita in Barca — Tiran</div><div class="place-name en">Boat Trip — Tiran</div><div class="place-desc it">Tour verso Tiran Island con snorkeling e pranzo a bordo. Imperdibile!</div><div class="place-desc en">Tour to Tiran Island with snorkeling and lunch on board. A must-do!</div><span class="place-tag">⚓ <span class="it">Barca</span><span class="en">Boat</span></span></div></div>
+      <div class="place-card"><div class="place-emoji">🐠</div><div><div class="place-name">Ras Mohamed</div><div class="place-desc it">In questa escursione visiterai la Porta di Allah, le mangrovie, la spaccatura del terremoto e il lago magico. Farai snorkeling dalla spiaggia.</div><div class="place-desc en">This excursion includes the Gate of Allah, mangroves, the earthquake crack and the magic lake. Snorkeling from the beach included.</div><span class="place-tag teal">🌊 <span class="it">Natura</span><span class="en">Nature</span></span></div></div>
+      <div class="place-card"><div class="place-emoji">🏛️</div><div><div class="place-name it">Escursione al Cairo</div><div class="place-name en">Cairo Day Trip</div><div class="place-desc it">Piramidi di Giza, Sfinge e Museo Egizio in giornata. Un'avventura nella storia dell'umanità.</div><div class="place-desc en">Giza Pyramids, Sphinx and Egyptian Museum in one day. An adventure through the history of mankind.</div><span class="place-tag">✈️ Full day</span></div></div>
+      <div class="place-card"><div class="place-emoji">🏜️</div><div><div class="place-name">Canyon Bianco - Dahab</div><div class="place-desc it">Escursione nel White Canyon con passeggiata tra spettacolari formazioni rocciose, visita a Dahab e tempo libero; possibilità facoltativa di snorkeling al Blue Hole.</div><div class="place-desc en">Excursion to the White Canyon with a walk through spectacular rock formations, a visit to Dahab and free time; optional snorkeling at the Blue Hole.</div><span class="place-tag">🪨 <span class="it">Natura</span><span class="en">Nature</span></span></div></div>
+      <div class="place-card"><div class="place-emoji">🐪</div><div><div class="place-name">Avventura nel Deserto</div><div class="place-desc it">Quad, Cammelli e Cena Beduina — un'esperienza emozionante tra le dune dorate del deserto, con adrenalina, cultura e una serata indimenticabile sotto le stelle.</div><div class="place-desc en">Quad, Camels and Bedouin Dinner — a thrilling experience among golden dunes with adrenaline, culture and an unforgettable evening under the stars.</div><span class="place-tag">🌟 <span class="it">Avventura</span><span class="en">Adventure</span></span></div></div>
+    </div>
+    <a href="https://wa.me/201144449902" class="cta-btn teal" target="_blank">
+      <span class="btn-icon">🧭</span>
+      <span class="btn-text">
+        <span class="btn-label it">Prenota con la nostra guida</span>
+        <span class="btn-label en">Book with our guide</span>
+        <span class="btn-value">Amir Soliman · +20 114 4449902</span>
+      </span>
+    </a>
+  </div>
+
+  <!-- INFO PRATICHE -->
+  <div class="section" id="info">
+    <div class="section-label it">Info Utili</div>
+    <div class="section-label en">Useful Info</div>
+    <div class="section-title it">Cose <em>Pratiche</em></div>
+    <div class="section-title en">Practical <em>Tips</em></div>
+    <div class="rule-list">
+      <div class="rule-item"><span class="rule-icon">💰</span><div><strong class="it">Valuta</strong><strong class="en">Currency</strong><br><span style="font-size:13px;color:var(--text-muted)" class="it">Sterlina Egiziana (EGP) · Euro generalmente accettati</span><span style="font-size:13px;color:var(--text-muted)" class="en">Egyptian Pound (EGP) · Euro generally accepted</span></div></div>
+      <div class="rule-item"><span class="rule-icon">📱</span><div><strong class="it">SIM locale consigliata</strong><strong class="en">Recommended local SIM</strong><br><span style="font-size:13px;color:var(--text-muted)">Vodafone Egypt · Orange Egypt · Etisalat</span></div></div>
+      <div class="rule-item"><span class="rule-icon">👗</span><div><strong class="it">Abbigliamento</strong><strong class="en">Dress code</strong><br><span style="font-size:13px;color:var(--text-muted)" class="it">Abbigliamento consono per visitare moschee e mercati tradizionali</span><span style="font-size:13px;color:var(--text-muted)" class="en">Dress modestly when visiting mosques and traditional markets</span></div></div>
+      <div class="rule-item"><span class="rule-icon">📅</span><div><strong class="it">Alta stagione</strong><strong class="en">Peak season</strong><br><span style="font-size:13px;color:var(--text-muted)" class="it">Pasqua, Natale, Capodanno, Luglio e Agosto — prenota in anticipo</span><span style="font-size:13px;color:var(--text-muted)" class="en">Easter, Christmas, New Year, July and August — book in advance</span></div></div>
+      <div class="rule-item"><span class="rule-icon">🏥</span><div><strong class="it">Emergenze</strong><strong class="en">Emergencies</strong><br><span style="font-size:13px;color:var(--text-muted)">Medical Center Domina: +20 069 3601610 · Police: 123</span></div></div>
+      <div class="rule-item"><span class="rule-icon">🌡️</span><div><strong class="it">Clima</strong><strong class="en">Climate</strong><br><span style="font-size:13px;color:var(--text-muted)" class="it">Soleggiato tutto l'anno. Estate molto calda, inverno mite e piacevole.</span><span style="font-size:13px;color:var(--text-muted)" class="en">Sunny all year. Very hot summer, mild and pleasant winter.</span></div></div>
+    </div>
+  </div>
+
+  <!-- CONTATTI -->
+  <div class="section" id="contatti">
+    <div class="section-label it">Siamo Qui per Te</div>
+    <div class="section-label en">We're Here for You</div>
+    <div class="section-title it">Contatti <em>Utili</em></div>
+    <div class="section-title en">Useful <em>Contacts</em></div>
+    
+    <a href="https://wa.me/201142715408" class="cta-btn" target="_blank">
+      <span class="btn-icon">💬</span>
+      <span class="btn-text">
+        <span class="btn-label it">Amasia Suite · WhatsApp</span>
+        <span class="btn-label en">Amasia Suite · WhatsApp</span>
+        <span class="btn-value">+20 114 2715408</span>
+      </span>
+    </a>
+    <!-- Email built via JS to prevent Cloudflare obfuscation -->
+    <a id="email-cta" href="#" class="cta-btn gold" style="margin-top:10px" target="_blank">
+      <span class="btn-icon">📧</span>
+      <span class="btn-text">
+        <span class="btn-label">Email</span>
+        <span class="btn-value" id="email-display">amasiasuite · gmail.com</span>
+      </span>
+    </a>
+    <a href="https://wa.me/201004382318" class="cta-btn teal" target="_blank">
+      <span class="btn-icon">🚕</span>
+      <span class="btn-text">
+        <span class="btn-label it">Taxi — Said</span>
+        <span class="btn-label en">Taxi — Said</span>
+        <span class="btn-value">+20 100 4382318</span>
+      </span>
+    </a>
+    <a href="https://wa.me/201144449902" class="cta-btn night" target="_blank">
+      <span class="btn-icon">🧭</span>
+      <span class="btn-text">
+        <span class="btn-label it">Escursioni — Daniel Travel / Amir</span>
+        <span class="btn-label en">Excursions — Daniel Travel / Amir</span>
+        <span class="btn-value">+20 114 4449902</span>
+      </span>
+    </a>
+    
+    <!-- REVIEW -->
+    <div class="review-box">
+      <div style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--coral-light);margin-bottom:6px" class="it">Lascia una recensione</div>
+      <div style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--coral-light);margin-bottom:6px" class="en">Leave a review</div>
+      <div class="review-box-title it">Ti è piaciuto il soggiorno? ⭐</div>
+      <div class="review-box-title en">Enjoyed your stay? ⭐</div>
+      <div class="review-box-sub it">La tua opinione ci aiuta a migliorare e a far scoprire la nostra suite a nuovi ospiti.</div>
+      <div class="review-box-sub en">Your opinion helps us improve and helps new guests discover our suite.</div>
+      <a href="https://www.facebook.com/share/1JaVrzBocS/?mibextid=wwXIfr" target="_blank" class="cta-btn" style="background:var(--coral);margin-top:0">
+        <span class="btn-icon">👍</span>
+        <span class="btn-text">
+          <span class="btn-label it">Lascia una recensione</span>
+          <span class="btn-label en">Leave a review</span>
+          <span class="btn-value">Facebook · Amasia Suite</span>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <img class="footer-logo" src="https://ik.imagekit.io/2gkrpnbbol/IMG-20260329-WA0002.jpg" alt="Amasia Suite">
+    <div class="footer-name">Amasia Suite</div>
+    <div style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--coral-light)">Coral Bay · Sharm el-Sheikh</div>
+    <div class="footer-divider"></div>
+    <div class="it">Per qualsiasi necessità contattaci<br><em>su WhatsApp</em></div>
+    <div class="en">For any need<br><em>contact us on WhatsApp</em></div>
+    <div style="margin-top:8px" id="footer-email-wrap"></div>
+    <div style="margin-top:16px;opacity:.35;font-size:11px">Guida Digitale · Amasia Suite · Domina Coral Bay</div>
+  </div>
+
+</div><!-- /guide-wrap -->
+
+<script>
+// ── Language toggle ──────────────────────────────────────────
+var currentLang = 'it';
+function setLang(lang) {
+  currentLang = lang;
+  document.body.className = 'lang-' + lang;
+  var btnIt = document.getElementById('btn-it');
+  var btnEn = document.getElementById('btn-en');
+  if (btnIt) btnIt.classList.toggle('active', lang === 'it');
+  if (btnEn) btnEn.classList.toggle('active', lang === 'en');
+}
+
+// ── Email — built at runtime to avoid Cloudflare obfuscation ──
+(function () {
+  var user = 'amasiasuite';
+  var domain = 'gmail';
+  var tld = 'com';
+  var addr = user + '\u0040' + domain + '.' + tld;
+
+  // CTA button
+  var cta = document.getElementById('email-cta');
+  var display = document.getElementById('email-display');
+  if (cta) cta.href = 'mai' + 'lto:' + addr;
+  if (display) display.textContent = addr;
+
+  // Footer
+  var footerWrap = document.getElementById('footer-email-wrap');
+  if (footerWrap) {
+    var a = document.createElement('a');
+    a.href = 'mai' + 'lto:' + addr;
+    a.textContent = addr;
+    a.style.color = 'var(--coral-light)';
+    a.style.textDecoration = 'none';
+    footerWrap.appendChild(a);
+  }
+})();
+
+// ── Nav ───────────────────────────────────────────────────────
+(function initNav() {
+  var pills = Array.from(document.querySelectorAll('.nav-pill'));
+  var sections = Array.from(document.querySelectorAll('.section[id]'));
+
+  function setActive(id) {
+    pills.forEach(function (p) {
+      var isActive = p.getAttribute('data-section') === id;
+      p.classList.toggle('active', isActive);
+      if (isActive) {
+        var nav = document.getElementById('main-nav');
+        if (nav) nav.scrollTo({ left: p.offsetLeft - nav.offsetWidth / 2 + p.offsetWidth / 2, behavior: 'smooth' });
+      }
+    });
+  }
+
+  pills.forEach(function (pill) {
+    pill.addEventListener('click', function (e) {
+      e.preventDefault();
+      var sec = document.getElementById(pill.getAttribute('data-section'));
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setActive(pill.getAttribute('data-section'));
+    });
+  });
+
+  function onScroll() {
+    var winH = window.innerHeight;
+    if ((window.scrollY + winH) >= document.documentElement.scrollHeight - 20) {
+      setActive(sections[sections.length - 1].id);
+      return;
+    }
+    var best = sections[0];
+    sections.forEach(function (s) {
+      if (s.getBoundingClientRect().top <= 80) best = s;
+    });
+    setActive(best.id);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+
+// ── Map overlay ───────────────────────────────────────────────
+var mapScale = 1;
+function openMap() {
+  mapScale = 1;
+  var overlay = document.getElementById('mapOverlay');
+  var img = document.getElementById('mapZoomImg');
+  if (overlay) overlay.classList.add('open');
+  if (img) img.style.transform = 'scale(1)';
+}
+function closeMap() {
+  var overlay = document.getElementById('mapOverlay');
+  if (overlay) overlay.classList.remove('open');
+  mapScale = 1;
+}
+function zoomMap(factor) {
+  mapScale = Math.min(Math.max(mapScale * factor, 0.5), 4);
+  var img = document.getElementById('mapZoomImg');
+  if (img) img.style.transform = 'scale(' + mapScale + ')';
+}
+</script>
+</body>
+</html>
